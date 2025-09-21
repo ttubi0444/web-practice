@@ -1,0 +1,742 @@
+==================================================
+signin (로그인)
+
+- request
+
+{
+  *email : string,
+  *password : string
+}
+
+- response
+
+성공
+
+http status - 200 (ok)
+
+{
+   code : "su",
+   message : "success"
+   token: "jwt...",
+   expireddate: 123456789
+}
+
+실패
+
+필수 정보 미입력
+
+- 로그인 실패
+
+http status - 401 (unauthorized)
+{
+  code : "sf",
+  message : "sign in failed."
+}
+
+- 데이터베이스 에러
+
+http status - 500 (internal server error)
+{
+  code : "de",
+  message : "database error."
+}
+
+==================================================
+
+signup (회원가입)
+
+- request
+(
+  email: string,
+  password: string,
+  nickname: string,
+  telnumber: string,
+  address: string,
+  addressdetail: string,
+)
+
+- response
+
+성공
+http status - 200 (ok)
+{
+  code: "su",
+  message: "success."
+}
+
+실패
+
+http status - 401 (unauthorized)
+{
+  code : "sf",
+  message : "sign in failed."
+}
+
+- 필수 정보 미입력 / 이메일 포멧 불일치 / 비밀번호 8자 미만 / 전화번호 포멧 불일치
+
+- 이메일 중복
+
+http status - 400 (bad request)
+{
+  code : "ee",
+  message : "existed email."
+}
+
+- 데이터베이스 에러
+
+http status - 500 (internal server error)
+{
+  code : "de",
+  message : "database error."
+}
+==================================================
+
+weklytop3 (주간 상위 3 게시물 리스트)
+
+- response
+
+성공
+http status - 200 (ok)
+{
+  code: "su",
+  message: "success."
+  top3list: boardlistitem[]
+}
+
+boardlistitem
+{
+  boardnumber: int,
+  title: string
+  content: string
+  boardtitleimage: string,
+  favoritecount: int,
+  commentcount: int,
+  viewcount: int,
+  writedatetime: string,
+  writernickname: string,
+  writerprofileimage: string
+}
+
+실패
+
+- 데이터베이스 에러
+http status - 500 (internal server error)
+{
+  code : "de",
+  message : "database error."
+}
+
+==================================================
+
+currentlist (최신 게시트 리스트)
+
+- response
+
+성공
+http status - 200 (ok)
+{
+  code: "su",
+  message: "success."
+  currentlist: boardlistitem[]
+}
+
+boardlistitem
+{
+  boardnumber: int,
+  title: string
+  content: string
+  boardtitleimage: string,
+  favoritecount: int,
+  commentcount: int,
+  viewcount: int,
+  writedatetime: string,
+  writernickname: string,
+  writerprofileimage: string
+}
+
+실패
+
+- 데이터베이스 에러
+http status - 500 (internal server error)
+{
+  code : "de",
+  message : "database error."
+}
+
+==================================================
+
+popularwordlist (인기 검색어 리스트)
+
+- response
+
+성공
+http status - 200 (ok)
+{
+  code: "su",
+  message: "success."
+  popularwordlist: string[]
+}
+
+실패
+
+- 데이터베이스 에러
+http status - 500 (internal server error)
+{
+  code : "de",
+  message : "database error."
+}
+
+==================================================
+
+searchlist (검색 게시물 리스트)
+
+- response
+
+성공
+
+http status - 200 (ok)
+{
+  code: "su",
+  message: "success."
+  top3list: boardlistitem[]
+}
+
+boardlistitem
+{
+  boardnumber: int,
+  title: string
+  content: string
+  boardtitleimage: string,
+  favoritecount: int,
+  commentcount: int,
+  viewcount: int,
+  writedatetime: string,
+  writernickname: string,
+  writerprofileimage: string
+}
+
+실패
+
+- 데이터베이스 에러
+http status - 500 (internal server error)
+{
+  code : "de",
+  message : "database error."
+}
+
+==================================================
+
+relativewordlist (관련 검색어 리스트)
+
+- response
+
+성공
+http status - 200 (ok)
+{
+  code: "su",
+  message: "success."
+  relativewordlist: string[]
+}
+
+실패
+
+- 데이터베이스 에러
+http status - 500 (internal server error)
+{
+  code : "de",
+  message : "database error."
+}
+
+==================================================
+
+boarddetail (게시물 상세)
+
+- response
+
+성공
+
+http status - 200 (ok)
+{
+  code: "su",
+  message: "success."
+  boardnumber: int,
+  title: string
+  content: string
+  boardimage: string[],
+  favoritecount: int,
+  commentcount: int,
+  viewcount: int,
+  writedatetime: string,
+  writeremail: string,
+  writernickname: string,
+  writerprofileimage: string
+  
+}
+
+실패
+
+- 존재하지 않는 게시물
+http status - 400 (Bad request)
+{
+  code : "nb",
+  message : "no existed board number"
+}
+
+
+==================================================
+
+favoritelist (좋아요 리스트)
+
+- response
+
+성공
+
+http status - 200 (ok)
+{
+  code: "su",
+  message: "success."
+  favoritelist: favoritelistitem[]
+}
+
+favoritelistitem {
+  email : string,
+  nickname : string,
+  profileimage : string
+}
+
+실패
+
+- 데이터베이스 에러
+http status - 500 (internal server error)
+{
+  code : "de",
+  message : "database error."
+}
+
+==================================================
+
+putfavorite (좋아요 기능)
+
+- request
+
+{ 
+  boardnumber : int
+}
+
+- response
+
+성공
+http status - 200 (ok)
+{
+  code: "su",
+  message: "success."
+}
+
+실패
+
+- 데이터베이스 에러
+http status - 500 (internal server error)
+{
+  code : "de",
+  message : "database error."
+}
+
+==================================================
+
+commentlist (댓글 리스트)
+
+- response
+
+성공
+http status - 200 (ok)
+{
+  code: "su",
+  message: "success.",
+  commentlist: commentlistitem[]
+}
+
+commentlistitem{
+  email: string,
+  nickname: string,
+  writedatetime: string,
+  conetent: string
+}
+
+실패
+
+- 데이터베이스 에러
+http status - 500 (internal server error)
+{
+  code : "de",
+  message : "database error."
+}
+
+==================================================
+
+postcomment (댓글 쓰기)
+
+- request
+
+{
+  *content: string
+}
+
+- response
+
+성공
+http status - 200 (ok)
+{
+  code: "su",
+  message: "success."
+}
+
+실패
+
+- 존재하지 않는 게시물
+
+http status - 400 (bad request)
+{
+  code : "nb",
+  message : "no existed board"
+}
+
+- 존재하지 않는 유저
+
+http status - 400 (bad request)
+{
+  code : "nu",
+  message : "no existed user"
+}
+
+- 데이터베이스 에러
+http status - 500 (internal server error)
+{
+  code : "de",
+  message : "database error."
+}
+
+==================================================
+
+boraddelete (게시물 삭제)
+
+- response
+
+성공
+http status - 200 (ok)
+{
+  code: "su",
+  message: "success."
+}
+
+실패
+
+- 존재하지 않는 게시물
+
+http status - 400 (bad request)
+{
+  code : "nb",
+  message : "no existed board"
+}
+
+- 존재하지 않는 유저
+
+http status - 400 (bad request)
+{
+  code : "nu",
+  message : "no existed user"
+}
+
+- 권한 없음
+
+http status - 403 (forbidden)
+{
+  code : "np",
+  message : "no premission."
+}
+
+- 데이터베이스 에러
+http status - 500 (internal server error)
+{
+  code : "de",
+  message : "database error."
+}
+
+==================================================
+
+boardwrite (게시물 쓰기)
+
+- request
+
+{
+  *title: string,
+  *content: string,
+  boardimagelist: string[]
+}
+
+- response
+
+성공
+http status - 200 (ok)
+{
+  code: "su",
+  message: "success."
+}
+
+실패
+
+- 존재하지 않는 유저
+
+http status - 400 (bad request)
+{
+  code : "nu",
+  message : "no existed user"
+}
+
+- 권한 없음
+
+http status - 403 (forbidden)
+{
+  code : "np",
+  message : "no premission."
+}
+
+- 데이터베이스 에러
+http status - 500 (internal server error)
+{
+  code : "de",
+  message : "database error."
+}
+
+==================================================
+
+boardupdate (게시물 수정)
+
+- request
+
+{
+  *title: string,
+  *content: string,
+  boardimagelist: string[]
+}
+
+- response
+
+성공
+http status - 200 (ok)
+{
+  code: "su",
+  message: "success."
+}
+
+실패
+
+- 존재하지 않는 게시물
+
+http status - 400 (bad request)
+{
+  code : "nb",
+  message : "no existed board"
+}
+
+- 존재하지 않는 유저
+
+http status - 400 (bad request)
+{
+  code : "nu",
+  message : "no existed user"
+}
+
+- 권한 없음
+
+http status - 403 (forbidden)
+{
+  code : "np",
+  message : "no premission."
+}
+
+- 데이터베이스 에러
+http status - 500 (internal server error)
+{
+  code : "de",
+  message : "database error."
+}
+==================================================
+
+getuser (유저 정보)
+
+- response
+
+성공
+http status - 200 (ok)
+{
+  code: "su",
+  message: "success."
+  email: string,
+  nickname: string,
+  profileimage: string
+}
+
+실패
+
+- 존재하지 않는 유저
+
+http status - 400 (bad request)
+{
+  code : "nu",
+  message : "no existed user"
+}
+
+- 데이터베이스 에러
+http status - 500 (internal server error)
+{
+  code : "de",
+  message : "database error."
+}
+
+==================================================
+
+userboardlist (특정 유저 게시물 리스트)
+
+- response
+
+성공
+http status - 200 (ok)
+{
+  code: "su",
+  message: "success."
+  top3list: boardlistitem[]
+}
+
+boardlistitem
+{
+  boardnumber: int,
+  title: string
+  content: string
+  boardtitleimage: string,
+  favoritecount: int,
+  commentcount: int,
+  viewcount: int,
+  wirtedatetime: string,
+  writernickname: string,
+  writerprofileimage: string
+}
+
+실패
+
+- 데이터베이스 에러
+http status - 500 (internal server error)
+{
+  code : "de",
+  message : "database error."
+}
+
+==================================================
+
+serchlist (검색 게시물 리스트)
+
+- response
+
+성공
+http status - 200 (ok)
+{
+  code: "su",
+  message: "success."
+  boardlist: boardlistitem[]
+}
+
+boardlistitem
+{
+  boardnumber: int,
+  title: string
+  content: string
+  boardtitleimage: string,
+  favoritecount: int,
+  commentcount: int,
+  viewcount: int,
+  wirtedatetime: string,
+  writernickname: string,
+  writerprofileimage: string
+}
+
+실패
+
+- 데이터베이스 에러
+http status - 500 (internal server error)
+{
+  code : "de",
+  message : "database error."
+}
+
+==================================================
+
+patchnickname (닉네임 수정)
+
+- request
+
+{
+  *nickname: string
+}
+
+- response
+
+성공
+http status - 200 (ok)
+{
+  code: "su",
+  message: "success."
+}
+
+실패
+
+- 존재하지 않는 유저
+
+http status - 400 (bad request)
+{
+  code : "nu",
+  message : "no existed user"
+}
+
+- 데이터베이스 에러
+http status - 500 (internal server error)
+{
+  code : "de",
+  message : "database error."
+}
+
+==================================================
+
+patchprofileimage (프로필 이미지 수정)
+
+- request
+
+{
+  profileimage: string
+}
+
+- response
+
+성공
+http status - 200 (ok)
+{
+  code: "su",
+  message: "success."
+}
+
+실패
+
+- 존재하지 않는 유저
+
+http status - 400 (bad request)
+{
+  code : "nu",
+  message : "no existed user"
+}
+
+- 데이터베이스 에러
+http status - 500 (internal server error)
+{
+  code : "de",
+  message : "database error."
+}
+
+==================================================
